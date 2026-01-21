@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 import joblib
@@ -30,14 +31,18 @@ def predict(data: CustomerData):
         "Total Charges":data.Total_Charges,
         "Contract":data.Contract,
         "Internet Service":data.Internet_Service,
-        "Payment Method":data.Payment_method,
+        "Payment Method":data.Payment_Method,
         "Senior Citizen":data.Senior_Citizen
     }
 
     df=pd.DataFrame([input_dict])
-    prediction=model.predict(df)[0]
+    prediction = model.predict(df)[0]
+    probability = model.predict_proba(df)[0][1]
+
 
     return {
-        "churn_Precition":int(prediction),
-        "message":"Customer is likely to churn" if prediction==1 else "Customer is likely to Stay"
+        "Churn_Prediction": int(prediction),
+        "Churn_Probability": float(probability),
+        "message": "Customer is likely to churn" if prediction == 1 else "Customer is likely to Stay"
     }
+

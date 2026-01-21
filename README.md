@@ -1,14 +1,18 @@
 # Customer Churn Prediction System 🚀
 
-An end-to-end **Machine Learning deployment project** that predicts whether a telecom customer is likely to churn. The system includes data preprocessing, model training, evaluation, and a FastAPI-based backend API.
+An end-to-end **Machine Learning application** that predicts whether a telecom customer is likely to churn. The system includes data preprocessing, model training, evaluation, a FastAPI-based backend API, a modern Streamlit frontend, Docker containerization, and basic cloud deployment using Render.
 
 ---
 
 ## 📌 Project Overview
 
-Customer churn is a critical business problem for telecom companies. This project uses customer profile data such as tenure, monthly charges, and contract type to predict churn behavior.
+Customer churn is a critical business problem for telecom companies. This project uses customer profile data such as tenure, monthly charges, contract type, and service preferences to predict churn behavior.
 
-The trained model achieves **~79.5% accuracy** and is deployed through a REST API using FastAPI.
+The trained model achieves **~79.5% accuracy** and is accessible through:
+
+* A REST API (FastAPI)
+* An interactive web interface (Streamlit)
+* A Dockerized cloud deployment (Render)
 
 ---
 
@@ -18,24 +22,29 @@ The trained model achieves **~79.5% accuracy** and is deployed through a REST AP
 ml-churn-deployment/
 │
 ├── data/
-│   ├── raw/              # Original dataset
-│   └── processed/       # Cleaned dataset
+│   ├── raw/                 # Original dataset
+│   └── processed/          # Cleaned dataset
 │
 ├── model/
-│   └── churn_pipeline.pkl   # Trained ML pipeline
+│   └── churn_pipeline.pkl  # Trained ML pipeline
 │
 ├── src/
-│   ├── config.py
-│   ├── data_loader.py
-│   ├── preprocessing.py
-│   ├── train.py
-│   └── evaluate.py
+│   ├── config.py           # Paths & feature configuration
+│   ├── data_loader.py      # Data cleaning logic
+│   ├── preprocessing.py   # Feature preprocessing
+│   ├── train.py            # Model training
+│   ├── evaluate.py         # Model evaluation
+│   └── visuals.py          # EDA & feature importance
 │
 ├── app/
-│   └── main.py           # FastAPI backend
+│   ├── __init__.py
+│   └── main.py             # FastAPI backend
 │
+├── frontend/
+│   └── streamlit_app.py    # Streamlit UI
+│
+├── Dockerfile
 ├── requirements.txt
-├── Dockerfile (coming soon)
 └── README.md
 ```
 
@@ -65,21 +74,49 @@ ml-churn-deployment/
 
 ---
 
-## 🔗 API Endpoints
+## 📊 Model Performance
+
+### Confusion Matrix
+
+```
+[[4654  520]
+ [ 900  969]]
+```
+
+### Classification Report Summary
+
+| Class         | Precision | Recall | F1-score |
+| ------------- | --------- | ------ | -------- |
+| Non-Churn (0) | 0.84      | 0.90   | 0.87     |
+| Churn (1)     | 0.65      | 0.52   | 0.58     |
+
+---
+
+## 🔍 Business Insights
+
+Key factors influencing customer churn:
+
+* High monthly charges
+* Month-to-month contracts
+* Low tenure (new customers)
+* Fiber optic internet users
+* Electronic check payment method
+
+These insights are visualized using:
+
+* Churn vs Contract graph
+* Churn vs Monthly Charges chart
+* Feature Importance plot
+
+---
+
+## 🔗 API Endpoints (FastAPI)
 
 ### Health Check
 
 ```
 GET /health
 ```
-
-Response:
-
-```json
-{"status": "ok"}
-```
-
----
 
 ### Churn Prediction
 
@@ -106,55 +143,76 @@ Sample Response:
 ```json
 {
   "churn_prediction": 1,
+  "churn_probability": 0.78,
   "message": "Customer is likely to churn"
 }
 ```
 
 ---
 
-## ▶️ How to Run Locally
+## 🎨 Frontend (Streamlit)
 
-### 1. Activate Virtual Environment
+The Streamlit UI allows users to:
 
-```
-venv\Scripts\activate
-```
+* Enter customer details
+* Get churn predictions
+* View risk levels (High / Medium / Low)
+* Receive randomized retention recommendations
 
-### 2. Install Dependencies
+### Risk Levels
 
-```
-pip install -r requirements.txt
-```
+| Probability | Risk Level |
+| ----------- | ---------- |
+| > 0.7       | 🔴 High    |
+| 0.4 – 0.7   | 🟡 Medium  |
+| < 0.4       | 🟢 Low     |
 
-### 3. Start the API Server
+---
 
-```
-uvicorn app.main:app --reload
-```
+## ▶️ Run Locally (Without Docker)
 
-### 4. Open Swagger UI
+1. Activate virtual environment
+2. Install dependencies from `requirements.txt`
+3. Start FastAPI backend
+4. Launch Streamlit frontend
+
+The API can be accessed at:
 
 ```
 http://127.0.0.1:8000/docs
 ```
 
+The frontend runs at:
+
+```
+http://localhost:8501
+```
+
 ---
 
-## 📊 Model Performance
+## 🐳 Docker Setup (Local)
 
-### Confusion Matrix
+The backend is containerized using Docker for consistent deployment.
 
-```
-[[4654  520]
- [ 900  969]]
-```
+Steps:
 
-### Classification Report Summary
+* Build the Docker image
+* Run the container on port 10000
+* Access the API using `/health` or `/docs`
 
-| Class         | Precision | Recall | F1-score |
-| ------------- | --------- | ------ | -------- |
-| Non-Churn (0) | 0.84      | 0.90   | 0.87     |
-| Churn (1)     | 0.65      | 0.52   | 0.58     |
+---
+
+## ☁️ Cloud Deployment (Render – Overview)
+
+The application is deployed using **Render** with Docker support.
+
+Basic process:
+
+* Connect the GitHub repository to Render
+* Select Docker as the runtime
+* Deploy the application
+
+Render provides a public URL to access the API endpoints online.
 
 ---
 
@@ -168,17 +226,20 @@ http://127.0.0.1:8000/docs
 | Joblib       | Model serialization |
 | FastAPI      | REST API            |
 | Pydantic     | Input validation    |
-| Uvicorn      | API server          |
+| Streamlit    | Frontend UI         |
+| Matplotlib   | Data visualization  |
+| Docker       | Containerization    |
+| Render       | Cloud deployment    |
 
 ---
 
-## 🚀 Next Steps
+## 🚀 Future Enhancements
 
-* Build Streamlit frontend
-* Dockerize the app
-* Deploy on Render
-* Generate public URL
-* Record demo video
+* Business analytics dashboard
+* PDF churn reports
+* Admin monitoring panel
+* Model retraining pipeline
+* User authentication
 
 ---
 
